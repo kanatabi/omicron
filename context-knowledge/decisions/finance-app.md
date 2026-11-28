@@ -286,7 +286,7 @@ per operation:
      actor wins;
    - period generation/copy: `INSERT … ON CONFLICT (plan_id, starts_on) DO
      NOTHING RETURNING id`; only the creator copies the budget, under a
-     per-plan advisory transaction lock. Triggers are lazy (API read/expense
+     plan row lock (`SELECT … FOR UPDATE`). Triggers are lazy (API read/expense
      write) **and** one daily River job (`finance.period_tick`, 23:55,
      7-day lookahead) in the cms worker — never one cron per plan;
    - ledger/transfer: lock account rows in a deterministic UUID order, update

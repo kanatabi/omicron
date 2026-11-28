@@ -365,7 +365,7 @@ Signs: asset accounts positive, liabilities negative. `amount_minor` is signed.
 | Last-admin demote/remove | Lock workspace row (`FOR UPDATE`), count admins, update; 409 |
 | Invite create | Unique `(workspace_id, invitee_id)`; upsert expiry; 409/200 |
 | Invite accept/decline | Lock invite row; check expiry; insert membership + delete invite in one tx |
-| Period generation | `INSERT … ON CONFLICT (plan_id, starts_on) DO NOTHING RETURNING id`; creator copies under a per-plan `pg_advisory_xact_lock` |
+| Period generation | `INSERT … ON CONFLICT (plan_id, starts_on) DO NOTHING RETURNING id`; creator copies under the plan row lock (`SELECT … FOR UPDATE`) |
 | Budget line create | `POST /periods/{id}/budget-lines`; unique `(period_id, category_id/account)`; duplicate 409 with current line |
 | Budget line edit/delete | Per-line `version` via `If-Match`; 409 only on the same line |
 | Planned income edit | Period `version`; 409 only against another income edit |
@@ -435,7 +435,7 @@ transaction.
 
 ```text
 BEGIN
-  pg_advisory_xact_lock(hash(plan_id))          -- serialize one plan
+  SELECT … FROM finance_plans WHERE id = $1 FOR UPDATE;  -- serialize one plan
   for each missing period start from plan.starts_on to through:
       INSERT INTO finance_plan_periods (...) VALUES (...)
       ON CONFLICT (plan_id, starts_on) DO NOTHING
@@ -448,7 +448,7 @@ COMMIT
 ```
 
 - Multiple cms replicas/workers are safe: the unique `(plan_id, starts_on)` and
-  the advisory lock mean exactly one creator copies; the others see the existing
+  the plan row lock mean exactly one creator copies; the others see the existing
   period and do nothing.
 - The tick is a safety net, not the only path; a missed tick never blocks a user
   because the lazy trigger runs.
@@ -599,7 +599,7 @@ Workspace responses include:
 | GET | `/invites` | caller's inbox |
 | POST | `/invites/{id}/accept\|decline` | consume |
 | GET | `/workspaces/{id}/plans` | plans |
-| POST | `/workspaces/{id}/plans` | create plan + first period |
+| POST | `/workspaces/{id}/plans` | create plan; response carries the current period (or first envelope) and `currentPeriodId` only when current |
 | GET/PATCH | `/plans/{id}` | plan settings |
 | POST | `/plans/{id}/archive` | archive |
 | GET | `/plans/{id}/periods` | periods |
@@ -607,6 +607,7 @@ Workspace responses include:
 | GET | `/periods/{id}` | budget + totals + commitments; lines carry `version` |
 | PATCH | `/periods/{id}` | planned income (period `If-Match`); no whole-budget PUT |
 | POST | `/periods/{id}/budget-lines` | create a category/debt/card line; duplicate 409 |
+| POST | `/periods/{id}/copy` | merge the previous period's missing lines; never overwrites |
 | PATCH/DELETE | `/budget-lines/{id}` | edit/delete one line (per-line `If-Match`) |
 | GET/POST | `/plans/{id}/categories` | plan categories |
 | PATCH/DELETE | `/categories/{id}` | edit/archive |

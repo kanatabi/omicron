@@ -372,6 +372,18 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   same confirm. The page reads role/permissions from the workspace payload
   (never cookie folklore) and renders lumen's 409 copy verbatim. Fourteen
   relay branches + the typed client methods mirror the M1 API.
+- **2026-11-29 (later, finance M2)** — the finance page gains the plan/period/
+  budget surface: inline plan create (schedule, recurrence, copy mode, dates),
+  plan + period selectors, Generate periods, a per-period budget table with
+  independent line saves and a separate planned-income save, merge-only Copy
+  last period, add-line chips for unbudgeted categories, and the plan
+  category manager. All writes carry their resource version; 409 copy renders
+  verbatim and the affected row/period refetches (other unsaved rows survive).
+  Plan settings (name/copy mode) and category name/recurring edits are live.
+  The mock twin mirrors the plan/period/copy semantics, including `none`,
+  anchor-based month clamping, archived plans and duplicate lines. The plan
+  list is a pure read (currentPeriodId from one query); opening a plan is what
+  runs the lazy period ensure.
 - **2026-11-29 (later)** — tasks show **display names**: the assignee pickers
   (drawer + composer) and the project roster label with `TaskMember.name`,
   appending `(@username)` only when display names collide; selections still

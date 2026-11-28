@@ -341,6 +341,19 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   adminless workspaces promote the earliest member, memberless ones archive).
   The effective-permissions object projects `finance:read` into every read and
   requires scope+admin for workspaceManage.
+- **2026-11-29 (later, finance M2)** — plans/periods/categories/budgets are
+  live: calendar-anchored period generation (weekly…yearly, month-end clamp,
+  fixed = one period), `ensurePeriods` under the plan row lock with copy
+  `none|all|recurring_only` and per-category recurring, plan-specific
+  categories, independent versioned budget lines (expense/debt/card; no
+  whole-period PUT), versioned planned income, and merge-only manual copy.
+  The daily `finance.period_tick` River job runs at 23:55 Asia/Jakarta with a
+  7-day lookahead (`RunOnStart`); the composition root registers it through
+  `queue.Options`, so queue never imports finance. Period math is anchored per
+  n (Jan 31 → Feb 28 → Mar 31). Reads are the lazy path (`GetPlan`,
+  `ListPeriods`, `GetBudget`); generation is bounded to a five-year horizon
+  and 5,000 periods per call, and a plan whose first-period generation fails
+  is deleted (no orphan selector row).
 - **2026-11-27 (later)** — the tasks application's **M0** landed
   (`efb2928`): `0014_tasks.sql` (projects/members/invites/tasks/
   subtasks/comments/activity — soft delete + completion flags, many

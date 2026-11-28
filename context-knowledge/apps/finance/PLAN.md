@@ -160,29 +160,34 @@ and see the correct role/permissions.
 
 ## M2 — Plans, periods, categories, budgets
 
+**Status:** merged to `main` on 2026-11-29 — lumen `7b1da38`, mellon `dd0ccb2`;
+approved by the independent review gate (five rounds, final `APPROVE`).
+CopyBudget still reports counts rather than skipped category names; the plan
+list is a pure read (opening a plan runs the lazy ensure).
+
 **Goal:** recurring and fixed plans, generated periods, plan categories, and
 per-period budgets with copy rules.
 
 **Tasks**
 
-- [ ] Plan create/update/archive; validate schedule/currency/dates.
-- [ ] Period generator: weekly/monthly/quarterly/semiannual/yearly, anchored
+- [x] Plan create/update/archive; validate schedule/currency/dates.
+- [x] Period generator: weekly/monthly/quarterly/semiannual/yearly, anchored
       start, month-length clamp, optional end, fixed single period.
-- [ ] `ensurePeriods` on plan read/expense create; current/upcoming computation.
-- [ ] One cms-worker River daily job `finance.period_tick` (23:55): scan active
+- [x] `ensurePeriods` on plan read/expense create; current/upcoming computation.
+- [x] One cms-worker River daily job `finance.period_tick` (23:55): scan active
       recurring plans, ensure periods through a 7-day lookahead in the
       workspace timezone; idempotent under concurrent replicas; lazy path
       remains the fallback.
-- [ ] Plan-specific categories CRUD; recurring flag; archive.
-- [ ] Budget API: planned income PATCH (period version), per-line
+- [x] Plan-specific categories CRUD; recurring flag; archive.
+- [x] Budget API: planned income PATCH (period version), per-line
       create/edit/delete (line version), expense/debt/card lines; savings
       commitments derived from links (stub until M5). No whole-budget PUT.
-- [ ] Copy policy: none/all/recurring_only at period generation; manual “Copy
+- [x] Copy policy: none/all/recurring_only at period generation; manual “Copy
       last period” merges missing lines only (never overwrites).
-- [ ] API: plans, periods, categories, budget lines, planned income.
-- [ ] UI: plan selector (+ New plan), empty state, budget table with per-row
+- [x] API: plans, periods, categories, budget lines, planned income.
+- [x] UI: plan selector (+ New plan), empty state, budget table with per-row
       autosave/row save, copy button, plan settings; period selector.
-- [ ] Tests: period math (month-end, leap year, weekly/quarterly/yearly),
+- [x] Tests: period math (month-end, leap year, weekly/quarterly/yearly),
       copy modes, fixed plan one period, cross-plan category rejection,
       two-admin different-line edits succeed, same-line 409.
 
