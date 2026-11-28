@@ -26,17 +26,17 @@ pin: ## fast-forward every submodule to origin/main + one pin-bump commit (no pu
 			continue; \
 		fi; \
 		git -C "$$sub" checkout -q main; \
-		old=$$(git -C "$$sub" rev-parse --short HEAD); \
+		recorded=$$(git rev-parse --short HEAD:"$$sub"); \
 		if ! git -C "$$sub" pull --ff-only -q origin main; then \
 			echo "✗ $$sub: local main DIVERGED from origin/main — resolve by hand, pinning nothing" >&2; \
 			exit 1; \
 		fi; \
 		new=$$(git -C "$$sub" rev-parse --short HEAD); \
-		if [ "$$old" != "$$new" ]; then \
-			echo "▸ $$sub: $$old → $$new"; \
+		if [ "$$recorded" != "$$new" ]; then \
+			echo "▸ $$sub: $$recorded → $$new"; \
 			moved="$$moved $$sub→$$new"; \
 		else \
-			echo "▸ $$sub: already at $$new"; \
+			echo "▸ $$sub: already pinned at $$new"; \
 		fi; \
 	done; \
 	if [ -z "$$moved" ]; then \
