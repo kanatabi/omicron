@@ -363,6 +363,13 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   idempotency, and a keyset ledger (`occurred_on, id`). Account setup is
   scope+admin; income/transfer/debt use `finance:expense.write`.
   `opening + sum(ledger) = balance` is the reconciliation invariant.
+- **2026-11-29 (later, finance M4)** — expenses/baskets: header + items +
+  one negative ledger entry + balance in one transaction; server-computed
+  quantity×unit-price rounding and totals; plan-specific category checks;
+  plan/period immutable (a date change moves the period within the plan);
+  soft delete reverses the ledger/balance; UUID `clientId` replay (200);
+  keyset list filtered by plan/period/category/account/text/date. M4 reuses
+  the M3 `PostExpenseEntry` seam.
 - **2026-11-27 (later)** — the tasks application's **M0** landed
   (`efb2928`): `0014_tasks.sql` (projects/members/invites/tasks/
   subtasks/comments/activity — soft delete + completion flags, many

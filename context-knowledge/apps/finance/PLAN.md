@@ -237,24 +237,29 @@ movement.
 
 ## M4 — Expenses and baskets
 
+**Status:** merged 2026-11-29 — lumen `c81d91f`, mellon `f82db5b`; independent
+review approved after two fix rounds.
+
 **Goal:** manual expense entry, including multi-item baskets with mixed
 categories.
 
 **Tasks**
 
-- [ ] Expense + item store/service; total = sum items; plan/period derivation;
+- [x] Expense + item store/service; total = sum items; plan/period derivation;
       primary category.
-- [ ] Create/edit/soft-delete with ledger entry adjustment in one transaction;
+- [x] Create/edit/soft-delete with ledger entry adjustment in one transaction;
       plan/period immutable.
-- [ ] Category validation per plan; at least one item; quantity × unit price.
-- [ ] List/filter: plan, period, category, account, text; all-plans view; keyset
-      cursor; plan column.
-- [ ] Idempotent create with `clientId`.
-- [ ] API: expenses list/detail/create/update/delete.
-- [ ] UI: expenses list; New basket sheet; item rows with quantity/price and
-      category chips; "Add item manually"; totals; save.
-- [ ] Tests: mixed-category basket analysis; total/ledger atomicity; cross-plan
-      400; soft delete; pagination.
+- [x] Category validation per plan; at least one item; quantity × unit price.
+- [x] List/filter: plan, period, category, account, text; workspace-wide list
+      with the plan name; keyset cursor.
+- [x] Idempotent create with `clientId` (items included on replay; concurrent
+      duplicates collapse to one posting).
+- [x] API: expenses list/detail/create/update/delete.
+- [x] UI: an inline basket builder (plan/account chips, item rows with
+      quantity/price and category chips, totals, save), the recent list with
+      item counts, and delete behind Confirm.
+- [x] Tests: mixed-category basket analysis; total/ledger atomicity;
+      zero-total baskets; cross-plan 400; soft delete; concurrent replay.
 
 **Acceptance**
 

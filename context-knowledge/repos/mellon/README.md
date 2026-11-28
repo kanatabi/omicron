@@ -391,6 +391,11 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   signed ledger. The relay preserves 201 fresh vs 200 replay; the client
   returns the `{entry|entries, replayed}` envelope. Account rename/archive UI
   is deferred to M7; the API exists.
+- **2026-11-29 (later, finance M4)** — the expenses/basket block: plan/account
+  chips, item rows with category chips/qty/unit price and a computed total,
+  Save basket, recent list with item counts, and delete behind the house
+  Confirm. One-item baskets are individual expenses; replay is 200 and every
+  write reloads the list. The mock twin mirrors totals, replay and reversal.
 - **2026-11-29 (later)** — tasks show **display names**: the assignee pickers
   (drawer + composer) and the project roster label with `TaskMember.name`,
   appending `(@username)` only when display names collide; selections still
