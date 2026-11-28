@@ -581,6 +581,9 @@ Workspace responses include:
 ```
 
 `finance:read` implies all `*Read` flags; writes are granular.
+`finance:expense.write` is the actual-money-movement gate (income, transfers,
+debt payments and, from M4, expenses); account setup is
+`finance:workspace.manage` + the workspace admin role.
 
 ### 6.2 Endpoints
 
@@ -630,8 +633,12 @@ Workspace responses include:
 | GET | `/workspaces/{id}/analysis` | workspace rollup |
 
 Pagination: `?limit=50&cursor=<opaque>`; responses include `nextCursor`.
-Create idempotency: `clientId` on expenses/income/transfers; replay returns 200
-with the existing row. Concurrency: mutable aggregates carry `version`; writes
+Create idempotency: `clientId` on expenses/income/transfers/debt payments;
+replay returns 200 with the existing row. A transfer replay returns the pair
+(and requires the same source, target and kind); a debt replay returns the
+principal pair and does not re-derive the optional interest entry when
+principal > 0. Reusing a `clientId` for another kind or target is 409.
+Concurrency: mutable aggregates carry `version`; writes
 send `If-Match: "<version>"` (or `expectedVersion`) and a mismatch is
 `409 {error, currentVersion}`; the client refetches. Statuses: 200/201/204; 400
 invalid; 401; 403 scope/role; 404 non-member/foreign; 409 last admin/duplicate/

@@ -354,6 +354,15 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   `ListPeriods`, `GetBudget`); generation is bounded to a five-year horizon
   and 5,000 periods per call, and a plan whose first-period generation fails
   is deleted (no orphan selector row).
+- **2026-11-29 (later, finance M3)** — accounts + actual money movement:
+  signed accounts (assets positive, cards/loans negative), opening balances
+  locked after ledger history, `finance_ledger_entries` written with the
+  `balance_minor` projection in the same transaction, income `+`, transfers
+  as a `−/+` pair sharing `transfer_id`, debt payments as principal transfer
+  + optional interest, account-row UUID locks (no deadlock), UUID `client_id`
+  idempotency, and a keyset ledger (`occurred_on, id`). Account setup is
+  scope+admin; income/transfer/debt use `finance:expense.write`.
+  `opening + sum(ledger) = balance` is the reconciliation invariant.
 - **2026-11-27 (later)** — the tasks application's **M0** landed
   (`efb2928`): `0014_tasks.sql` (projects/members/invites/tasks/
   subtasks/comments/activity — soft delete + completion flags, many

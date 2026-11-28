@@ -384,6 +384,13 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   anchor-based month clamping, archived plans and duplicate lines. The plan
   list is a pure read (currentPeriodId from one query); opening a plan is what
   runs the lazy period ensure.
+- **2026-11-29 (later, finance M3)** — the accounts/ledger block: asset vs
+  liability balances (liabilities shown as owed, or credit when positive),
+  conditional card/loan account fields, income/transfer/debt-payment recorder
+  with timezone-aware dates and a UUID clientId per submit, and the recent
+  signed ledger. The relay preserves 201 fresh vs 200 replay; the client
+  returns the `{entry|entries, replayed}` envelope. Account rename/archive UI
+  is deferred to M7; the API exists.
 - **2026-11-29 (later)** — tasks show **display names**: the assignee pickers
   (drawer + composer) and the project roster label with `TaskMember.name`,
   appending `(@username)` only when display names collide; selections still

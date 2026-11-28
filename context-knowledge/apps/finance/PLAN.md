@@ -204,22 +204,26 @@ per-period budgets with copy rules.
 
 ## M3 — Accounts, ledger, income, transfers
 
+**Status:** merged to `main` on 2026-11-29 — lumen `40f6b4a`, mellon `5afdfc0`;
+approved by the independent review gate (three rounds, final `APPROVE`).
+Account rename/archive UI is deferred to the M7 UI pass; the API supports it.
+
 **Goal:** workspace accounts with signed balances and a ledger for actual money
 movement.
 
 **Tasks**
 
-- [ ] Accounts CRUD: cash/bank/ewallet/credit_card/loan; opening balance;
+- [x] Accounts CRUD: cash/bank/ewallet/credit_card/loan; opening balance;
       credit limit/statement/due/interest fields.
-- [ ] Ledger table + service: signed entries; balance cache in the same
+- [x] Ledger table + service: signed entries; balance cache in the same
       transaction; transfer pair helper.
-- [ ] Income entries (workspace-level, planned vs actual).
-- [ ] Transfers (bank→card, bank→savings); debt payments + interest.
-- [ ] Reconciliation query/test `opening + sum(ledger) = balance`.
-- [ ] API: accounts, income, transfers, debt payments, ledger list (cursor).
-- [ ] UI: accounts settings; income/transfer/debt entry sheets; balance display
+- [x] Income entries (workspace-level, planned vs actual).
+- [x] Transfers (bank→card, bank→savings); debt payments + interest.
+- [x] Reconciliation query/test `opening + sum(ledger) = balance`.
+- [x] API: accounts, income, transfers, debt payments, ledger list (cursor).
+- [x] UI: accounts settings; income/transfer/debt entry sheets; balance display
       (liability rendered as owed).
-- [ ] Tests: signs, transfer pairs, card/loan balances, reconciliation, idempotent
+- [x] Tests: signs, transfer pairs, card/loan balances, reconciliation, idempotent
       client ids.
 
 **Acceptance**
