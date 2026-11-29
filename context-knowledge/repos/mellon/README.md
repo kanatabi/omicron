@@ -438,6 +438,12 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-29 (later, M13 nav/table)** — floating mobile dock with workspace
+  avatar + WorkspaceSheet/CreateWorkspaceSheet and separate Create FAB;
+  fixed-width expense table with clipped cells/5rem actions/760px floor and
+  animated group rows; ghost auto-width budget money fields; animated
+  sub-item panels; auto-fit account cards; Plan settings current-plan refresh
+  fix and MoneyInput planned income. No backend change.
 - **2026-11-29 (later, finance M12 polish)** — reusable grouped `DataTable`
   (collapsible groups/search/sort/partial marker), `MoneyInput` text fields,
   finance label maps, Accounts/Ledger dialogs + rich cards, Budget stat cards

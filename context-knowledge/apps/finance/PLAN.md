@@ -722,6 +722,31 @@ per-stream reviews approved.
 
 ---
 
+## M13 — Navigation and table refinement
+
+**Status:** merged to `main` (mellon `7f5e457`, pinned); stream reviews approved.
+
+**Contract**
+
+- Mobile finance nav is a floating dock: workspace avatar cap + four icon
+  destinations (Overview/Budget/Expenses/Analysis), sliding active pill,
+  separately raised Create FAB. Settings lives behind the workspace avatar
+  sheet; workspace switching and new-workspace creation are mobile-reachable.
+- Expenses table: fixed `colgroup` widths + `table-fixed` (no resize between
+  collapsed/expanded groups), clipped/truncated cells with titles, 5rem action
+  column, 760px table floor. Group headers are inset surfaces with animated
+  chevrons; rows animate in; mobile cards share collapse state.
+- Budget sub-item groups animate with a grid-rows panel; money fields use
+  ghost auto-width `MoneyInput` (no visible box), fitting 100.000.000.
+- Accounts cards use auto-fit grids; header counter removed; empty sections
+  are compact; ledgers can be seeded by kind.
+- Plan settings: menu copy is singular (“Plan settings”); planned income uses
+  MoneyInput; category/income writes refresh the current plan in place so the
+  dialog cannot jump to another plan.
+- No backend/schema changes.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad
