@@ -438,6 +438,12 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-29 (later, finance M8)** — mobile shell: generic `AppTabBar`
+  (safe-area, 10px labels, brand active, 48px FAB), mobile workspace selector
+  + 24px title, tab-bar spacing, and the basket as a mobile-only portal Sheet
+  (X/backdrop/Escape) opened one-shot by New basket or Add expense; the page
+  consumes the request so remounts/resizes cannot replay it. Same view vocabulary/permission gates as desktop; no
+  backend changes. M8 release execution remains owner-gated (v-tag ladder).
 - **2026-11-29 (later)** — tasks show **display names**: the assignee pickers
   (drawer + composer) and the project roster label with `TaskMember.name`,
   appending `(@username)` only when display names collide; selections still

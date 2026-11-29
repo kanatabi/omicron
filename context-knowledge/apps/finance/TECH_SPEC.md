@@ -745,7 +745,8 @@ src/routes/(app)/finance/+page.svelte            // single-page shell
   the same plan preserves the current `?period=`.
 - Desktop: finance sub-sidebar (workspace selector at top + nav); plan/period in
   the content header; one workspace selector only.
-- Mobile: app-local `AppTabBar` (Overview/Budget/Expenses/Analysis) + FAB; the
+- Mobile: app-local `AppTabBar` (Overview/Budget/Expenses/Analysis/Settings,
+  permission-filtered) + FAB; the
   workspace/plan selectors live in the header.
 
 ### 8.2 Components

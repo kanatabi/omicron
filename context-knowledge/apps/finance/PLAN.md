@@ -488,21 +488,51 @@ after four fix rounds.
 
 ## M8 — Mobile shell and release
 
+**Status:** implementation merged 2026-11-29 — lumen `eec0bac`, mellon
+`b3d0528`; independent review approved after two fix rounds. Production
+release + first-household walk remain owner-gated (the v-tag/protected-
+environment ladder), with the local household smoke green.
+
 **Goal:** app-local mobile shell, release and first household.
+
+**Preflight contract/test matrix (written before code, 2026-11-29):**
+
+*Contract*
+- Generic `AppTabBar`: fixed bottom, safe-area padding, 10px labels, brand
+  active state, 48px FAB when the target action is readable/writable; hidden
+  at `lg` where the sub-sidebar owns navigation.
+- Mobile header: workspace selector + plan/period (8px controls), 24px view
+  title; desktop keeps the 30px title and sub-sidebar.
+- Same five views on mobile; cards stack, no horizontal scroll, expense
+  save remains reachable (sticky/sheet behavior).
+- Release smoke: household invite, plan/period/budget, basket, contribution,
+  card payment, analysis; cms migration 0020/scope seed verified; finance
+  routes remain cms-only.
+- No new migration/DSN/secret; release order lumen → mellon.
+
+*Tests*
+- `AppTabBar` renders labels/active item/FAB and is hidden at lg (source or DOM).
+- Mobile header workspace/plan/period selectors present; title 24px responsive.
+- Household end-to-end integration test in lumen (invite, budget, basket,
+  contribution, card payment, analysis).
+- Existing gates: lumen tests/vet/build/finance integration; mellon
+  check/lint/unit/build; shape guard.
 
 **Tasks**
 
-- [ ] `AppTabBar` (generic) + FAB; safe area; 10px labels; brand active; 48px
+- [x] `AppTabBar` (generic) + FAB; safe area; 10px labels; brand active; 48px
       circle.
-- [ ] Mobile header: workspace/plan/period selects (8px), page titles 24px.
-- [ ] Mobile pages: overview, budget cards, expenses list, basket sheet,
+- [x] Mobile header: workspace/plan/period selects (8px), page titles 24px.
+- [x] Mobile pages: overview, budget cards, expenses list, basket sheet,
       analysis cards.
-- [ ] Responsive QA on phone/tablet; no horizontal scroll; sticky save.
+- [ ] Responsive QA on phone/tablet; no horizontal scroll; sticky save
+      (manual device pass remains release-QA).
 - [ ] Release lumen (migrations/API) then mellon; verify cms migrate applies
-      0020; grant scopes; create first workspace.
-- [ ] Smoke: household invite, budget, basket, contribution, card payment,
-      analysis.
-- [ ] Docs/vault sync; update DESIGN/README; record lessons.
+      0020; grant scopes; create first workspace (owner-gated v-tag ladder).
+      Local evidence: household smoke + 0020/0019 role-split tests green.
+- [x] Smoke: household invite, budget, basket, contribution, card payment,
+      analysis (`TestFinanceHouseholdSmoke`).
+- [x] Docs/vault sync; update DESIGN/README; record lessons.
 
 **Acceptance**
 
