@@ -370,6 +370,27 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   soft delete reverses the ledger/balance; UUID `clientId` replay (200);
   keyset list filtered by plan/period/category/account/text/date. M4 reuses
   the M3 `PostExpenseEntry` seam.
+- **2026-11-29 (later, finance M5)** — savings links/contributions: links are
+  sourced by a plan and target another plan (restricted) or workspace
+  (unrestricted); period ensure generates due planned contributions
+  idempotently by `(link_id,due_on)`; confirm claims the row, checks both
+  workspaces, writes the paired transfer ledger/balances (or no ledger in
+  envelope mode), skip releases the reserve, pause/unlink cancel future
+  planned rows, and the daily tick auto-confirms due `auto_confirm` rows and
+  pauses links on lost target access. Budget reads add source reserve and
+  target funded/expected; the workspace overview reports expected vs actual;
+  anonymous hides the contributor from target-only callers. 8 new routes
+  (`FinanceRouteCount=55`). Fix round: anonymous links redact the TARGET
+  ledger entry's `createdBy`; target periods backfill when target plan
+  periods are ensured; pause/unlink cancel only future planned rows (past-due
+  rows stay confirmable); archive paths pause affected links; budget
+  `allocatedMinor` includes planned savings; overview keeps unlinked
+  confirmed history; link→contribution lock order is consistent. Final fix
+  round: archiving a target plan pauses incoming links immediately (manual
+  links included) and confirm refuses settlement into an archived target;
+  create locks source/target plans + workspaces against archive races;
+  membership preflights happen before write locks; direct `GetContribution`
+  reads require live membership.
 - **2026-11-27 (later)** — the tasks application's **M0** landed
   (`efb2928`): `0014_tasks.sql` (projects/members/invites/tasks/
   subtasks/comments/activity — soft delete + completion flags, many

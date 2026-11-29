@@ -54,6 +54,9 @@ choose an **operating plan** (e.g. a plan flagged as the workspace's operating
 budget) and make the expected contribution part of that plan's planned income.
 See PRD §14 and Tech Spec §5.7. This is the only remaining product ambiguity.
 
+**M5 ruling (2026-11-29):** v1 follows §5.7 — the overview shows expected vs
+actual; plans are not auto-filled. The operating-plan idea stays backlog.
+
 ## Design reference
 
 [Flowstep — Finance](https://app.flowstep.ai/file?activeFileId=c92688f2-4123-4448-9d3f-1eb4864d3f60)

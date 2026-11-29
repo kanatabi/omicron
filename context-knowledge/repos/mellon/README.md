@@ -396,6 +396,19 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   Save basket, recent list with item counts, and delete behind the house
   Confirm. One-item baskets are individual expenses; replay is 200 and every
   write reloads the list. The mock twin mirrors totals, replay and reversal.
+- **2026-11-29 (later, finance M5)** — the commitments block: funded/expected
+  progress, source-plan links with pause/resume, inline amount save, unlink
+  behind Confirm, a create dialog (cross-workspace target/plan/account
+  pickers, cadence, envelope/transfer, anonymous, auto-confirm), and
+  Confirm/Skip on the selected period's planned contributions. A
+  workspace-contributions strip shows the current month's expected vs actual
+  and active links. The mock twin mirrors generation, confirm transfers,
+  skip, overview and anonymous visibility. Fix round: keyset pagination with
+  Load more, asset/currency-filtered pickers, inline target-picker errors,
+  future-only pause/unlink, budget allocation including savings, and tests
+  for skip/update/unlink/pagination/CAS. Final fix round: mock archived
+  target plans refuse past-due settlement and reactivation, target-period
+  backfill parity, and currency-filtered target workspace/plan pickers.
 - **2026-11-29 (later)** — tasks show **display names**: the assignee pickers
   (drawer + composer) and the project roster label with `TaskMember.name`,
   appending `(@username)` only when display names collide; selections still

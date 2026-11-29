@@ -272,26 +272,84 @@ categories.
 
 ## M5 — Savings links and contributions
 
+**Status:** merged 2026-11-29 — lumen `7f53fa5`, mellon `ebc2518`; independent
+review approved after three fix rounds.
+
 **Goal:** plan funding and workspace contributions, including cross-workspace
 links, envelope/transfer, anonymous, auto-confirm.
 
+**Preflight contract/test matrix (written before code, 2026-11-29):**
+
+*Domain/contract*
+- Link: `purpose` plan_funding|workspace_contribution, source plan (source
+  workspace), target plan or workspace, source/target accounts, amount > 0,
+  cadence one_off|weekly|monthly|quarterly|semiannual|yearly, mode
+  envelope|transfer, anonymous, auto_confirm, starts_on/ends_on, status
+  active|paused|completed|unlinked, version.
+- Contribution: link, source period, target period (nullable), due_on,
+  amount, status planned|confirmed|skipped, confirmed_at, source/target
+  ledger entry ids. Unique `(link_id, due_on)`.
+- Generation: every source-period ensure tops up planned contributions for
+  active sourced links through the last ensured period end; cadence anchored
+  on `starts_on`, capped by `ends_on`; one-off is one due date. Cross-plan
+  target period is resolved when it exists, otherwise at confirm.
+- Confirm: planned only; transfer writes a paired `kind=transfer` ledger with
+  `contribution_id` and moves balances; envelope writes no ledger. Skip
+  releases the source reservation. Pause/unlink deletes future planned rows;
+  confirmed rows stay.
+- Auto-confirm: the daily tick ensures periods/generates, then confirms due
+  planned rows for active auto links, idempotent by `(link_id, due_on)` and the
+  planned→confirmed claim.
+- Budget additions: `plannedSavingsMinor` (planned+confirmed sourced by the
+  period) and `fundedMinor` (confirmed targeting the period).
+- Workspace overview: current-month expected/actual workspace contributions
+  plus per-plan funded/expected.
+- Auth: reads ride `finance.ReadScopes()`; create/patch/unlink/confirm/skip
+  require `finance:contribution.write` plus membership in BOTH workspaces;
+  losing target access pauses the link and returns 403/404. Anonymous hides the
+  contributor from callers who are only target-side.
+- Routes (8): `GET/POST /plans/{id}/links`, `PATCH /links/{id}`,
+  `POST /links/{id}/unlink`, `GET /workspaces/{id}/contributions`,
+  `POST /contributions/{id}/confirm|skip`, `GET /workspaces/{id}/overview`;
+  `FinanceRouteCount` 55, cms-only, admin 404.
+- UI: Budget commitments (source plan links, progress, create dialog with
+  target workspace/plan/account pickers, anonymous/auto flags), confirm/skip,
+  pause/unlink, workspace expected-vs-actual block. Mock twin mirrors the
+  contract.
+
+*Test matrix*
+- plan funding personal→family transfer: periods/planned rows, source budget
+  reserve, confirm ledger pair/balances, target funded/expected, 100% flag.
+- same-workspace plan funding + cross-workspace workspace contribution.
+- envelope confirm: funded changes, no ledger/balance.
+- skip releases reserve; pause/unlink cancels future planned; confirmed stays.
+- auto-confirm in tick, second tick is a no-op; auto link with lost access
+  pauses.
+- anonymous target view hides `createdBy`; source view retains it.
+- non-member create/confirm 403/404; invalid purpose/mode/account 400;
+  non-planned confirm 409 (currency checks stay in the service; the API is
+  IDR-only).
+- keyset contribution list filters (link/status/period/plan/workspace role).
+- route matrix 55/cms-only/admin 404; HTTP 403/404/409/428.
+- twin: link create/generate/confirm/skip/overview/budget aggregates.
+
 **Tasks**
 
-- [ ] Links table/service: purpose, source/target, accounts, cadence, mode,
+- [x] Links table/service: purpose, source/target, accounts, cadence, mode,
       anonymous, auto-confirm, status.
-- [ ] Generate planned contributions per period/cadence; source budget reserves;
+- [x] Generate planned contributions per period/cadence; source budget reserves;
       target pledged.
-- [ ] Confirm/skip; transfer pair or envelope; target funded/actual; ledger.
-- [ ] Cross-workspace membership/scope checks on create/confirm; pause on loss
+- [x] Confirm/skip; transfer pair or envelope; target funded/actual; ledger.
+- [x] Cross-workspace membership/scope checks on create/confirm; pause on loss
       of access.
-- [ ] Auto-confirm: inside `finance.period_tick` (or a separate River job);
-      claim due planned contributions; idempotent; workspace timezone.
-- [ ] Funded ≥ expected alert; unlink/pause cancels future.
-- [ ] Workspace contribution expected/actual in the workspace overview; member
+- [x] Auto-confirm: inside `finance.period_tick`; claim due planned
+      contributions; idempotent; workspace timezone.
+- [x] Funded ≥ expected progress/alert; unlink/pause cancels future.
+- [x] Workspace contribution expected/actual in the workspace overview; member
       contribution reporting (not earned income).
-- [ ] UI: commitments on Budget, contribution dialog, progress/funded, anonymous
+- [x] UI: commitments on Budget, contribution dialog, progress/funded, anonymous
       display, source/target account pickers.
-- [ ] Tests: plan funding from personal→family; workspace contribution; envelope
+- [x] Tests: plan funding from personal→family; workspace contribution; envelope
       vs transfer; skip releases; auto-confirm; anonymous hides contributor;
       cross-workspace 403/404.
 
@@ -302,6 +360,12 @@ links, envelope/transfer, anonymous, auto-confirm.
 - Family operating account receives a workspace contribution; it is reported as
   a member contribution, not earned income.
 - Source and target memberships are both required; losing one pauses.
+
+**Non-blocking follow-ups (M6/M7):** guard `sourceAccess` with live-workspace
+membership; avoid post-commit `GetContribution` turning a settled confirm into
+404; mirror workspace-archive link pausing in the twin; clear stale target
+options while the picker loads; allow same-currency target plans even when the
+workspace default differs; optional overview lazy ensure.
 
 ---
 

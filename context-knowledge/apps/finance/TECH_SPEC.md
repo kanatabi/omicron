@@ -443,6 +443,7 @@ BEGIN
       if inserted:
           copy planned income + budget lines from the previous period
           (copy mode + per-category recurring)
+          backfill target_period_id for contributions targeting this plan
           generate planned contributions for links due in this period
 COMMIT
 ```
@@ -508,9 +509,15 @@ concurrent editing.
   `WHERE status='planned'` claim gives exactly one winner.
 - Reaching funded ≥ expected raises an alert in the API/UI; the link stays
   unless unlinked.
-- Unlink/pause cancels future planned contributions; confirmed entries remain.
+- Unlink/pause cancels FUTURE planned contributions only; past-due unsettled
+  rows stay confirmable, and confirmed entries remain.
+- Archive a source plan, target plan, or workspace pauses every affected link
+  (sourced or targeting) in the same transaction; an archived target plan can
+  never receive a further contribution.
 - Anonymous hides contributor identity in target-facing responses; source sees
-  it; the ledger retains `created_by` for audit only.
+  it. The SOURCE ledger entry retains `created_by` for audit; the TARGET
+  ledger entry is written without it so target-only readers cannot infer the
+  contributor.
 
 ### 5.6 Plan/workspace target
 
@@ -542,8 +549,9 @@ For a period:
 - `allocated = expenseBudget + debt/card commitments + planned savings`
 - `unallocated = plannedIncome − allocated` (negative allowed; fixed plans may be
   funded by savings)
-- `funded = sum(confirmed plan-funding contributions)`
-- `plannedSavings = sum(planned+confirmed contributions in the period)`
+- `funded = sum(confirmed plan-funding contributions targeting the period)`
+- `plannedSavings = sum(planned+confirmed contributions sourced by the period)`
+- `savingsExpected = sum(planned+confirmed contributions targeting the period)`
 - `cashAvailable = sum(asset account balances)`
 - `debtDue = card statement/outstanding due + loan instalments due`
 - `cashAfterDebt = cashAvailable − debtDue`
@@ -626,9 +634,9 @@ debt payments and, from M4, expenses); account setup is
 | GET/POST | `/plans/{id}/links` | savings/workspace links |
 | PATCH | `/links/{id}` | amount/status/flags |
 | POST | `/links/{id}/unlink` | stop future contributions |
-| GET | `/contributions` | filter by link/status/period |
+| GET | `/workspaces/{id}/contributions` | filter by plan/link/status/period/date/role |
 | POST | `/contributions/{id}/confirm\|skip` | lifecycle |
-| GET | `/workspaces/{id}/overview` | plan/period overview |
+| GET | `/workspaces/{id}/overview` | current-month workspace contributions + plan funded/expected |
 | GET | `/plans/{id}/analysis` | plan analysis |
 | GET | `/workspaces/{id}/analysis` | workspace rollup |
 
