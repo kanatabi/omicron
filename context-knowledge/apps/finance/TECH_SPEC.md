@@ -286,15 +286,16 @@ Indexes: `(workspace_id, occurred_on DESC, id DESC) WHERE deleted_at IS NULL`;
 | unit_price_minor | bigint | ≥0 |
 | amount_minor | bigint | server: round(quantity × unit price) |
 | sort_order | int | |
-| sub_item_id | uuid FK → `finance_category_items` | nullable; NULL = legacy/free-text item; `ON DELETE SET NULL` |
+| sub_item_id | uuid FK → `finance_category_items` | nullable; NULL = free-text/unplanned item (the default when omitted); `ON DELETE SET NULL` |
 | created_at | timestamptz | |
 
 Indexes `(expense_id)`, `(category_id)`, `(sub_item_id)`. At least one item
 per expense; the service enforces sum(items) = expense.total. The item's
 `name` snapshot is independent of the catalog row; `sub_item_id` is the
 period-allocation link. When the item category has allocations in the
-expense's period, the item must name one (`sub_item_id` required); a supplied
-sub-item must belong to the item category and be allocated in that period.
+expense's period, the item may still omit one (`sub_item_id` NULL = free text);
+a supplied sub-item must belong to the item category and be allocated in that
+period.
 There is no catalog archive/rename API in M9: the Budget flow only
 creates/reuses catalog names and removes period allocations, so catalog rows
 persist (intentionally deferred).

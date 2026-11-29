@@ -563,10 +563,10 @@ total, expense-item detail links, and plan funding targets.
 - Sub-items are dynamic per period: January can budget Fuel + Parking;
   February can add Public transport. Only the period's allocations are
   selectable on expenses for that period; a category with period allocations
-  requires a sub-item, while free text stays legal when it has none.
+  may still be free text; a supplied sub-item must be allocated in the period.
 - Expense items carry optional `sub_item_id`; the item name remains a
-  snapshot. New/replaced items require an allocated sub-item when the
-  category has period allocations; free text is legal only when it has none.
+  snapshot. New/replaced items may be free text even when the category has
+  period allocations; a supplied sub-item stays strict.
   Metadata-only edits preserve historical free-text items and links even if
   the allocation was later deleted. A malformed id is 400, not 404.
 - Deleting a budget line cascades its period/category allocations in the same
@@ -692,6 +692,33 @@ current after mutations.
 - A rejected funding overview renders the unavailable state, not 0%.
 - Existing analysis permission/failure/loan tests stay green.
 - `npm run check`, `lint`, `test:unit`, `build`.
+
+---
+
+## M12 — UX polish round
+
+**Status:** merged to `main` (mellon `15dda1b`, lumen `44db2ea`, pinned);
+per-stream reviews approved.
+
+**Contract**
+
+- Reusable `ui/data-table` (one table, grouped/collapsible rows, sortable
+  columns, row actions, mobile row slot) powers Expenses; search/group/sort/
+  partial-page marker and Load more survive an empty filter.
+- Shared `MoneyInput` (text, formatted on blur, Enter/blur commit, Escape
+  revert, nullable null vs 0) replaces finance number steppers.
+- Shared finance label maps remove wire spellings (`credit_card`,
+  `recurring_only`, `debt_payment`).
+- Accounts and ledger use dialogs and rich cards; no inline forms.
+- Budget uses stat cards, collapsible sub-items, human copy-mode labels and a
+  one-click save path; `Generate periods` is removed from the UI (periods
+  remain auto-generated).
+- Mobile finance nav is icon-only with a centered FAB, active dot and reserved
+  top band.
+- Analysis ring percentages are centered; captions sit outside the dial.
+- **Free-text expense items are allowed even when the category has period
+  allocations**; supplied sub-items remain validated. Twin/mock and tests
+  mirror the lumen rule.
 
 ---
 

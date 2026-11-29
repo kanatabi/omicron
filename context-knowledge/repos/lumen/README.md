@@ -391,10 +391,15 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   create locks source/target plans + workspaces against archive races;
   membership preflights happen before write locks; direct `GetContribution`
   reads require live membership.
+- **2026-11-29 (later, M12 contract)** — `validateExpenseSubItemTx` now
+  allows an empty/whitespace sub-item unconditionally, so free-text expense
+  items remain legal even when the category has period allocations; supplied
+  ids stay strict (catalog + period allocation + historical allowance).
+  `44db2ea`; pure-Go witness and DB-backed suites updated.
 - **2026-11-29 (later, finance M9)** — category sub-item budgets and plan
   targets: catalog created from Budget; period allocations sum to the parent
   category line (derived/read-only); expense item sub-item link validated
-  against the period and **required once the category has allocations**; a
+  against the period when supplied, but **free text is always allowed**; a
   description-only expense PATCH preserves the link. Budget copy carries
   allocations and re-derives each target line from the TARGET allocations
   (never the source amount; version bumps). Deleting a line cascades its

@@ -438,6 +438,13 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-29 (later, finance M12 polish)** — reusable grouped `DataTable`
+  (collapsible groups/search/sort/partial marker), `MoneyInput` text fields,
+  finance label maps, Accounts/Ledger dialogs + rich cards, Budget stat cards
+  and collapsible sub-items, icon-only mobile nav with centered FAB, centered
+  ring values, and free-text expense items even under allocated categories.
+  Generate periods removed from Budget. Streams A/B/C/D/F reviewed separately;
+  lumen contract relaxed in `44db2ea`.
 - **2026-11-29 (later, finance M11)** — analysis/overview visuals: custom
   SVG budget/savings/target rings and category/plan bars with reduced-motion
   guards, funding milestone copy/countdown from `financeOverview`, and a
