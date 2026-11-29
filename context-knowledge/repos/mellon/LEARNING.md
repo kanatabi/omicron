@@ -1366,3 +1366,16 @@ has a fallback value`. The shell's hamburger was
   unauthenticated write path earned first-class TOFU analysis (V7) after this
   note's original scope was written; the detailing lives in this vault:
   [../archive/mellon-THREAT-NOTE.md](../../archive/mellon-THREAT-NOTE.md).
+- **2026-11-29 — URL state and permission surfaces are two different gates.**
+  The finance desktop shell taught both the hard way across review rounds:
+  (1) a `?view=`/`?plan=`/`?period=` page must treat `page.url` as the source
+  of truth (SvelteKit `pushState`/`replaceState`, a `last*Param` guard, and a
+  canonicalizing effect) — local state plus the global `history` object lost
+  back/forward and reverted chip selections; (2) "the view is readable" does
+  not make every card/action inside it readable — Contributions needs
+  `contributionRead`, Settings admits `workspaceRead` or `workspaceManage`
+  but roster/accounts/invite remain read-gated, and a write-only grant gets
+  the quiet no-readable panel rather than a dead button. The effective view
+  is derived from `availableViews` and every card/loader/action gates on it.
+  The mobile basket is a portal Sheet only below `lg`; the page consumes the
+  one-shot open request so remounts cannot replay it.
