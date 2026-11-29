@@ -438,6 +438,11 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-29 (later, finance M10)** — the UI structure rebuild: workspace
+  dropdown, plan create/settings dialogs (planned income, target, categories,
+  archive), Budget-only allocations/sub-item rows, list-only Expenses with a
+  portal expense dialog (Selects/Calendar/sticky footer), and Accounts/Ledger
+  tabs in Settings. No plan pills or inline plan/category forms.
 - **2026-11-29 (later, finance M9 contract)** — plan target fields, budget
   sub-item allocations, sub-item CRUD (CAS), expense-item sub-item links, and
   the twin's derived category total/copy/validation parity. No UI redesign

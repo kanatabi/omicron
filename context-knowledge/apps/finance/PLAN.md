@@ -604,6 +604,50 @@ total, expense-item detail links, and plan funding targets.
 
 ---
 
+## M10 — UI structure rebuild
+
+**Status:** merged to `main` (mellon `a8a8b81`, pinned); independent review
+approved after five rounds.
+
+**Goal:** replace the assembled inline forms with the Flowstep-style task
+surfaces.
+
+**Contract**
+
+- Workspace selector is a dropdown (desktop themed Select; mobile variant).
+- Plan create and plan settings are dialogs. Settings holds rename, copy mode,
+  planned income, target amount/date, category create/rename/recurse/archive,
+  and plan archive. Category management is not on Budget.
+- Budget page holds the summary, allocations, sub-item budget allocations,
+  commitments, generate periods and copy-last-period only. No plan pills or
+  inline plan/category forms.
+- Expenses page is list-only (edit/delete); New expense opens the expense
+  dialog. The dialog uses plan/account/category/sub-item dropdowns, a portal
+  date picker, uniform 36px controls, and a sticky footer. Accounts/ledger is
+  not on Expenses.
+- Settings shows Accounts & Ledger as Accounts/Ledger tabs.
+- Sub-item budget rows are edited in Budget; the category amount is derived
+  and read-only when children exist. First sub-item pre-fills the category
+  total in the UI.
+- No new backend changes; M9 API reused.
+
+**Tests**
+
+- `budget-drafts` unit tests: a derived line takes the server amount when a
+  second sub-item is added and when the last child is removed; free-text
+  drafts survive unrelated refreshes.
+- DOM: plan income uses budget-write (not plan-write); metadata-only expense
+  patches omit items; edited items keep barcode/sub-item links; a create
+  cannot save with a blank item but can save when its date has no generated
+  period; a budget-read failure and an edit 409 block Save until Reload;
+  Accounts/Ledger tab switching.
+- Source shell: one themed workspace selector per breakpoint (no native
+  select), dialogs wired, plan-dialog writes refresh periods/categories/
+  budget, derived/prefill rules, Settings visibility for expense-only readers.
+- `npm run check`, `lint`, `test:unit`, `build`.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad
