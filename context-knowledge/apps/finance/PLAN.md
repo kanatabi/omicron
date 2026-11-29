@@ -436,21 +436,47 @@ workspace default differs; optional overview lazy ensure.
 
 ## M7 — Desktop UI
 
+**Status:** merged 2026-11-29 — mellon `932cab6`; independent review approved
+after four fix rounds.
+
 **Goal:** portal-native desktop finance app.
+
+**Preflight contract/test matrix (written before code, 2026-11-29):**
+
+*Contract*
+- `/finance` remains the app door; a finance sub-sidebar carries the workspace
+  selector plus Overview / Budget / Expenses / Analysis / Settings views
+  (`?view=`), with the global rail unchanged.
+- Content header: workspace breadcrumb as text, 30px view title, subtitle,
+  plan/period selects, and a primary action (“Add expense”).
+- Overview: workspace analysis + workspace contributions. Budget: plans,
+  periods, budget table/categories, commitments. Expenses: basket + accounts/
+  ledger. Analysis: plan/workspace analysis. Settings: workspace roster,
+  invites, archive, accounts.
+- One workspace selector only; plan/period selectors separate. Permissions
+  hide write/settings actions; no route mount for unauthorized reads.
+- Portal shape grammar (8/6/4px, mono money, no pill primary), keyboard/focus
+  labels, light/dark and registered themes.
+
+*Tests*
+- View selection/query parsing; header plan/period controls; permission-based
+  visibility; page smoke for each view; shape guard; typecheck/build.
+- No backend or migration changes; the existing API contract is unchanged.
 
 **Tasks**
 
-- [ ] `finance` route layout: global rail + finance sub-sidebar; workspace
+- [x] `finance` route layout: global rail + finance sub-sidebar; workspace
       selector at top; nav.
-- [ ] Content header: breadcrumb (workspace as text), page title 30px, subtitle,
+- [x] Content header: breadcrumb (workspace as text), page title 30px, subtitle,
       plan/period selects, primary action baseline.
-- [ ] Overview, Budget, Expenses, Analysis, Settings pages with portal
+- [x] Overview, Budget, Expenses, Analysis, Settings pages with portal
       components.
-- [ ] Plan selector dropdown (+ New plan, Manage plans), empty states.
-- [ ] Theme/mode QA across all registered themes; shape audit (8/6/4px; no pill
-      primary; mono money).
-- [ ] Accessibility: keyboard, focus, labels, contrast.
-- [ ] Link the Flowstep reference and the design decisions.
+- [x] Plan selector dropdown (+ New plan, Manage plans), empty states.
+- [x] Shape audit (8/6/4px; no pill primary; mono money). Automated shape
+      guard passes; the registered-theme visual pass is a manual release-QA
+      item, recorded here rather than claimed as automated.
+- [x] Accessibility: keyboard, focus, labels, contrast.
+- [x] Link the Flowstep reference and the design decisions (app README).
 
 **Acceptance**
 

@@ -714,18 +714,35 @@ contributions). **No users table, no users FKs.** Classification:
 ### 8.1 Routes
 
 ```
-src/routes/(app)/finance/+layout.svelte          // workspace load, shell
-src/routes/(app)/finance/[workspaceId]/+layout.svelte
-src/routes/(app)/finance/[workspaceId]/overview/+page.svelte
-src/routes/(app)/finance/[workspaceId]/budget/+page.svelte
-src/routes/(app)/finance/[workspaceId]/expenses/+page.svelte
-src/routes/(app)/finance/[workspaceId]/analysis/+page.svelte
-src/routes/(app)/finance/[workspaceId]/settings/+page.svelte
+src/routes/(app)/finance/+page.svelte            // single-page shell
 ```
 
-- `/finance` redirects to the last workspace (cookie/localStorage) or onboarding.
-- Plan/period are query params (`?plan=...&period=...`); the header selectors
-  drive them. `All plans` is an option for Expenses/Analysis.
+- `/finance` is the app door: one finance sub-sidebar switches
+  `?view=overview|budget|expenses|analysis|settings`; the workspace selector
+  lives in the sub-sidebar. View changes use SvelteKit `pushState` (browser
+  back/forward steps through views); the route watches `page.url` for
+  same-route deep links. M8 adds the mobile tab bar around the same view
+  vocabulary.
+- Plan/period are query params (`?plan=...&period=...`); every header and
+  budget-card selector uses the URL-aware selectors, and the route watches the
+  URL for back/forward/plan changes. The plan dropdown carries `+ New plan` /
+  `Manage plans` (write-gated) and an empty state. `Overview` is the all-plans
+  workspace rollup; `Analysis` is the selected plan's accrual/cash view.
+- The sub-nav, cards, actions and loaders are permission-derived (`read`,
+  `planRead`, `expenseRead`, `contributionRead`, `analysisRead`,
+  `workspaceRead`/`workspaceManage`). The effective view is the first readable
+  surface; unreadable views never mount their branch/card or fire a request,
+  and write actions require their target view to be readable (write-only
+  grants are API-only in M7, documented rather than dead controls). The
+  Contributions card additionally requires `contributionRead`. Settings is
+  available to `workspaceRead` OR `workspaceManage`; a manage-only admin sees
+  the workspace header/archive but not the read-gated roster/accounts or the
+  invite form (invite is read-gated in M7; write-only/manage-only grants are
+  API-only except archive). A read surface with no readable children (e.g.
+  planRead-only Overview) renders a quiet empty state. A no-read/no-manage
+  account gets a quiet no-readable-surface panel.
+  Permission correction uses `replaceState`, not a history entry. Selecting
+  the same plan preserves the current `?period=`.
 - Desktop: finance sub-sidebar (workspace selector at top + nav); plan/period in
   the content header; one workspace selector only.
 - Mobile: app-local `AppTabBar` (Overview/Budget/Expenses/Analysis) + FAB; the

@@ -424,6 +424,20 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   analysis-scoped auth (plan.read alone is 403), the `analysisRead` UI gate
   (no request/render), independent plan/workspace failure states, the savings
   row label, and `OP.FinanceAnalysis*` metric constants.
+- **2026-11-29 (later, finance M7)** — the finance desktop shell: workspace
+  selector + finance sub-sidebar with Overview/Budget/Expenses/Analysis/
+  Settings views (`?view=`), breadcrumb/30px header with themed plan/period
+  dropdowns and New plan/Add expense actions, and one workspace selector.
+  View changes use SvelteKit `pushState` (back/forward), plan/period ride
+  `?plan=&period=`, and every selector uses the URL-aware path. `views.ts`
+  owns the view vocabulary/fallback/permission filtering; the effective view
+  is the first readable surface; unreadable branches/cards and their write
+  actions are not rendered. Contributions needs `contributionRead`; Settings
+  admits `workspaceRead` or `workspaceManage` (manage-only sees header/archive
+  but not the read-gated roster/accounts); write-only grants are API-only in
+  M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
+  uses `replaceState`; same-plan selection preserves the selected period.
+  Page views reuse the existing M1–M6 components.
 - **2026-11-29 (later)** — tasks show **display names**: the assignee pickers
   (drawer + composer) and the project roster label with `TaskMember.name`,
   appending `(@username)` only when display names collide; selections still
