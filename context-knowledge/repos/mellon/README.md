@@ -438,6 +438,11 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-29 (later, finance M11)** — analysis/overview visuals: custom
+  SVG budget/savings/target rings and category/plan bars with reduced-motion
+  guards, funding milestone copy/countdown from `financeOverview`, and a
+  module-scope revision epoch that refetches charts after finance mutations.
+  No chart library, no backend change.
 - **2026-11-29 (later, finance M10)** — the UI structure rebuild: workspace
   dropdown, plan create/settings dialogs (planned income, target, categories,
   archive), Budget-only allocations/sub-item rows, list-only Expenses with a

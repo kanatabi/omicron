@@ -648,6 +648,53 @@ surfaces.
 
 ---
 
+## M11 — Visual analysis and funding progress
+
+**Status:** merged to `main` (mellon `4e304d4`, pinned); independent review
+approved after three rounds.
+
+**Goal:** make Overview/Analysis read like the Flowstep reference — animated
+budget rings, category bars, cash/debt, funding progress — and keep them
+current after mutations.
+
+**Contract**
+
+- Custom SVG only: `ProgressRing` uses `pathLength="100"` with an animated
+  `stroke-dashoffset`; `ProgressBar` animates width. Both skip motion under
+  `prefers-reduced-motion`. No chart dependency.
+- Plan Analysis hero: budget ring (spent/budget with pace badge), cash &
+  debt card (cash available, debt due, card/loan due, cash after debt), and a
+  funding card. With `plan.targetMinor`, the ring is funded/target using
+  `financeOverview.plans` (confirmed contributions across periods), shows
+  milestone copy (First milestone / Momentum / Halfway / Final stretch /
+  Target reached), 25/50/75/100 dots and target-date countdown; without a
+  target it falls back to period savings funded/expected. A failed funding
+  overview read renders "Funding progress unavailable" instead of a 0% ring;
+  plan/workspace analysis errors clear when their own refetch succeeds.
+- Category list keeps budget-vs-actual rows with animated bars, tone by
+  usage (>100% danger, >=80% amber), percent used and over/left amounts.
+- Overview uses the same analysis component with no plan: workspace budget
+  ring, cash after debt, workspace savings ring, contributions/income, and
+  per-plan spend bars.
+- `financeRevision()` (`revision.svelte.ts`) is bumped after every successful
+  budget line, sub-item, copy/ensure-periods, expense create/edit/delete,
+  plan-dialog, account/ledger and contribution mutation; Analysis refetches
+  in place without clearing the last good data.
+- No backend, schema or route changes.
+
+**Tests**
+
+- Budget/target rings render `pathLength=100`; target progress shows 40% with
+  "Momentum building" and funded/target amounts.
+- Category bars render with an accessible spend label.
+- Bumping the finance revision refetches the analysis; a stale error clears
+  after a successful refetch.
+- A rejected funding overview renders the unavailable state, not 0%.
+- Existing analysis permission/failure/loan tests stay green.
+- `npm run check`, `lint`, `test:unit`, `build`.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad
