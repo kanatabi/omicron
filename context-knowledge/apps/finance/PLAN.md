@@ -543,6 +543,67 @@ environment ladder), with the local household smoke green.
 
 ---
 
+## M9 — Category sub-items and plan targets
+
+**Status:** implemented on `feat/finance-m9` (lumen + mellon contract);
+second independent review round in progress after the M9 re-review blockers
+were addressed.
+
+**Goal:** period-scoped category sub-item budgets with a derived category
+total, expense-item detail links, and plan funding targets.
+
+**Contract**
+
+- `finance_category_items` is the reusable plan/category detail-name catalog,
+  created by the Budget flow (not category settings). Archive/rename are
+  deferred; names are reused by case-insensitive match.
+- `finance_budget_subitems` is the period allocation. When a category has
+  sub-items, `finance_budget_lines.amount_minor` is derived as their sum and
+  is read-only; with no sub-items the category amount remains editable.
+- Sub-items are dynamic per period: January can budget Fuel + Parking;
+  February can add Public transport. Only the period's allocations are
+  selectable on expenses for that period; a category with period allocations
+  requires a sub-item, while free text stays legal when it has none.
+- Expense items carry optional `sub_item_id`; the item name remains a
+  snapshot. New/replaced items require an allocated sub-item when the
+  category has period allocations; free text is legal only when it has none.
+  Metadata-only edits preserve historical free-text items and links even if
+  the allocation was later deleted. A malformed id is 400, not 404.
+- Deleting a budget line cascades its period/category allocations in the same
+  transaction; the catalog names stay. Delete takes the period lock before
+  the line lock, matching create, so concurrent create/delete cannot leave a
+  stale derived amount.
+- The internal `AllowHistoricalSubItem` flag exists only on the
+  rebuilt-items path; explicit item patches and creates stay strict.
+- Budget copy carries sub-item allocations (automatic and manual), takes
+  `FOR SHARE` on the source lines present at copy start, and re-derives every
+  copied target line that carries allocations from the TARGET allocations,
+  never the source amount.
+- Plan `target_minor` / `target_date` are optional; both plan read and
+  settings carry them.
+- API: `POST /periods/{id}/budget-lines/{lid}/subitems`,
+  `PATCH/DELETE /budget-subitems/{id}`; budget lines include `subItems`;
+  expense items expose sub-item ids/names; routes total 60.
+- Migration `0021_finance_subitems.sql`, cms-only; 0020 frozen.
+
+**Tests**
+
+- Sub-item create/update/delete keeps the parent line equal to the sum.
+- Derived amount is read-only; empty-category amount stays editable.
+- Cross-category/period expense sub-item rejection; malformed id is 400.
+- Expense read returns the sub-item name.
+- Metadata-only edit preserves a historical link after allocation deletion;
+  explicit items patches do not.
+- Budget line create/delete concurrency preserves the derived-amount and
+  no-orphan-allocation invariants.
+- Automatic/manual budget copy carries allocations and stays consistent
+  against a source allocation deleted mid-copy.
+- Plan target create/update/read round-trip.
+- Migration 0021 role/table/column boundary.
+- Twin mirrors the contract (including the historical metadata-edit rule).
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad

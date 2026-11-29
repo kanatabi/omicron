@@ -156,6 +156,8 @@ The account form must offer those fields only for the matching types.
 | ends_on | date | fixed required; recurring optional |
 | currency | char(3) | defaults to workspace |
 | budget_copy_mode | text | `none | all | recurring_only`; default `none` |
+| target_minor | bigint | nullable funding target; > 0 |
+| target_date | date | nullable target date |
 | status | text | `active | archived` |
 | created_by | uuid | |
 | created_at/updated_at | timestamptz | |
@@ -192,6 +194,22 @@ one.
 
 Partial unique `(plan_id, lower(name)) WHERE archived_at IS NULL`.
 
+### 3.7a `finance_category_items`
+
+The reusable sub-item catalog, created from the Budget flow (not category
+settings). Category management owns only the parent category.
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| id | uuid PK | |
+| category_id | uuid FK | cascade |
+| name | text | 1–80 |
+| sort_order | int | |
+| archived_at | timestamptz | |
+| created_at/updated_at | timestamptz | |
+
+Partial unique `(category_id, lower(btrim(name))) WHERE archived_at IS NULL`.
+
 ### 3.8 `finance_budget_lines`
 
 | Column | Type | Notes |
@@ -209,6 +227,27 @@ Partial unique `(plan_id, lower(name)) WHERE archived_at IS NULL`.
 Check constraints per kind; partial unique `(period_id, category_id) WHERE
 kind='expense'` and `(period_id, account_id, kind) WHERE kind<>'expense'`.
 Savings commitments are **derived from contributions**, not stored here.
+When a category line has sub-item allocations (below), `amount_minor` is
+derived as their sum and is read-only; with no sub-items it is editable.
+
+### 3.8a `finance_budget_subitems` (period allocations)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| id | uuid PK | |
+| period_id | uuid FK | cascade |
+| category_id | uuid FK | cascade |
+| category_item_id | uuid FK | catalog item; restrict delete |
+| amount_minor | bigint | ≥0 |
+| sort_order | int | |
+| version | integer | optimistic per-allocation concurrency |
+| created_at/updated_at | timestamptz | |
+
+Unique `(period_id, category_item_id)`. The service keeps
+`finance_budget_lines.amount_minor = sum(amount_minor)` for that period and
+category in the same transaction. Only this period's allocations are
+selectable for a new/replaced expense item in that period; metadata-only edits
+preserve historical free-text items and links.
 
 ### 3.9 `finance_expenses`
 
@@ -247,10 +286,18 @@ Indexes: `(workspace_id, occurred_on DESC, id DESC) WHERE deleted_at IS NULL`;
 | unit_price_minor | bigint | ≥0 |
 | amount_minor | bigint | server: round(quantity × unit price) |
 | sort_order | int | |
+| sub_item_id | uuid FK → `finance_category_items` | nullable; NULL = legacy/free-text item; `ON DELETE SET NULL` |
 | created_at | timestamptz | |
 
-Indexes `(expense_id)`, `(category_id)`. At least one item per expense; the
-service enforces sum(items) = expense.total.
+Indexes `(expense_id)`, `(category_id)`, `(sub_item_id)`. At least one item
+per expense; the service enforces sum(items) = expense.total. The item's
+`name` snapshot is independent of the catalog row; `sub_item_id` is the
+period-allocation link. When the item category has allocations in the
+expense's period, the item must name one (`sub_item_id` required); a supplied
+sub-item must belong to the item category and be allocated in that period.
+There is no catalog archive/rename API in M9: the Budget flow only
+creates/reuses catalog names and removes period allocations, so catalog rows
+persist (intentionally deferred).
 
 ### 3.11 `finance_ledger_entries`
 
@@ -478,6 +525,16 @@ manual edit to a category that the copy is creating returns 409 for the copy
 row; the copy reports it and leaves the user's value. This preserves per-line
 concurrent editing.
 
+Sub-item allocations copy with their category line. After the copy, each
+target line that carries allocations has `amount_minor` re-derived from the
+**target** allocations (never trusted from the source row), so a concurrent
+source edit cannot poison the copied period's total; the line version bumps
+accordingly. Source lines present at copy start are share-locked.
+Deleting a budget line deletes its period/category allocations in the same
+transaction. Catalog names (`finance_category_items`) remain: M9 has no
+catalog archive/rename API, so the Budget flow only reuses names and removes
+period allocations.
+
 ### 5.4 Expense/basket
 
 - `POST /expenses` requires at least one item; `total = sum(item.amount)`.
@@ -488,6 +545,10 @@ concurrent editing.
   `amount_minor` is non-zero by contract and the balance is unchanged. The
   expense row still exists for history.
 - `client_id` makes create idempotent (replay returns the existing expense).
+- Sub-items: an item category with period allocations requires `subItemId`;
+  a supplied `subItemId` must belong to the item category (via the catalog)
+  and have an allocation in the expense's period. A description-only PATCH
+  preserves every item's `subItemId`.
 - No discounts/tax in MVP; the design's discount row is omitted/zero.
 
 ### 5.5 Contributions
@@ -627,6 +688,8 @@ debt payments and, from M4, expenses); account setup is
 | POST | `/periods/{id}/budget-lines` | create a category/debt/card line; duplicate 409 |
 | POST | `/periods/{id}/copy` | merge the previous period's missing lines; never overwrites |
 | PATCH/DELETE | `/budget-lines/{id}` | edit/delete one line (per-line `If-Match`) |
+| POST | `/periods/{id}/budget-lines/{lid}/subitems` | add a period sub-item allocation; returns `subItem` |
+| PATCH/DELETE | `/budget-subitems/{id}` | edit amount/delete one allocation (per-row `If-Match`) |
 | GET/POST | `/plans/{id}/categories` | plan categories |
 | PATCH/DELETE | `/categories/{id}` | edit/archive |
 | GET | `/workspaces/{id}/expenses` | all-plans ledger list |

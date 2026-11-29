@@ -10,6 +10,20 @@ The standing rulings live in the repo's
 contract in its DESIGN.md. This ledger records walked events that minted
 them. Newest first.
 
+- **2026-11-29 (finance M9 review) — a derived total is only trustworthy
+  where it is recomputed; the copy destination must re-derive.** The
+  sub-item parent `amount_minor` is a projection of the period allocations.
+  Three holes proved the rule can't live in one place: deleting the line
+  left its allocations orphaned (now deleted in the same transaction),
+  description-only expense PATCH rebuilt items without `subItemId` (now
+  carried through, then re-validated against the possibly-new period), and
+  the budget copy trusted the source line's amount (now re-derived from the
+  TARGET allocations after the copy, with a version bump so a stale If-Match
+  cannot win). Corrupting the source total in a test is the cheap witness:
+  the copied period must still equal its own allocations' sum. Catalog names
+  survive both line deletion and copy — M9 has no archive/rename API, and
+  that is a documented deferral, not an omission.
+
 - **2026-11-29 — never edit an applied migration; the role map is the
   executable scope.** Moving the tasks app to the cms plane, I edited
   `0014_tasks.sql` to drop its `users` FKs and intended to flip its

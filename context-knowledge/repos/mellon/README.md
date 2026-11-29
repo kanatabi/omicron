@@ -438,6 +438,10 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-29 (later, finance M9 contract)** — plan target fields, budget
+  sub-item allocations, sub-item CRUD (CAS), expense-item sub-item links, and
+  the twin's derived category total/copy/validation parity. No UI redesign
+  yet (M10).
 - **2026-11-29 (later, finance M8)** — mobile shell: generic `AppTabBar`
   (safe-area, 10px labels, brand active, 48px FAB), mobile workspace selector
   + 24px title, tab-bar spacing, and the basket as a mobile-only portal Sheet

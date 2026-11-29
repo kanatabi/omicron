@@ -391,6 +391,16 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   create locks source/target plans + workspaces against archive races;
   membership preflights happen before write locks; direct `GetContribution`
   reads require live membership.
+- **2026-11-29 (later, finance M9)** — category sub-item budgets and plan
+  targets: catalog created from Budget; period allocations sum to the parent
+  category line (derived/read-only); expense item sub-item link validated
+  against the period and **required once the category has allocations**; a
+  description-only expense PATCH preserves the link. Budget copy carries
+  allocations and re-derives each target line from the TARGET allocations
+  (never the source amount; version bumps). Deleting a line cascades its
+  period/category allocations; catalog names persist (no archive/rename API
+  in M9 — intentionally deferred). Plan target amount/date. Migration
+  `0021_finance_subitems.sql` (cms-only).
 - **2026-11-29 (later, finance M6)** — analysis: plan/period accrual + cash
   read model (§5.8), category budget-vs-actual incl. unbudgeted rows, pace,
   previous period, derived loan amortization from debt-payment commitments,
