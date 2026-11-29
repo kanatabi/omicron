@@ -555,6 +555,13 @@ For a period:
 - `cashAvailable = sum(asset account balances)`
 - `debtDue = card statement/outstanding due + loan instalments due`
 - `cashAfterDebt = cashAvailable − debtDue`
+- Loan due is resolved by PRESENCE of the period's `debt_payment` line for that
+  account: absent ⇒ outstanding balance is due, capped at
+  `max(outstanding, 0)`; present `0` ⇒ nothing is due and the schedule is
+  empty; present positive ⇒ that commitment capped at outstanding. An
+  overpaid loan owes nothing, so due/payment is 0. Workspace analysis sums
+  current-period commitments across active plans. Derived schedules cap at
+  600 rows and flag `truncated`.
 - `earnedIncome = sum(income ledger entries)`; `memberContributions = sum(confirmed
   workspace-contribution inflows)`; they are reported separately.
 

@@ -409,6 +409,21 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   for skip/update/unlink/pagination/CAS. Final fix round: mock archived
   target plans refuse past-due settlement and reactivation, target-period
   backfill parity, and currency-filtered target workspace/plan pickers.
+- **2026-11-29 (later, finance M6)** — the analysis block: labelled accrual
+  and cash cards, category progress, pace/previous-period comparison, derived
+  loan schedule, and the workspace rollup; SVG spend bars with the portal
+  tokens and mono money. Mock twin mirrors the formulas and loan schedules.
+  Fix round: presence-aware debt lines (PRESENT zero = nothing due/empty
+  schedule, ABSENT = full outstanding; plan uses the selected period,
+  workspace sums current-period lines across plans), capped/overpaid loan
+  payments, absent-overpaid zero resolution, current-debt windows excluding
+  future/ended plans, the honest
+  interest-only/negative-amortization row plus the 600-row `truncated` flag
+  (with the lumen wire's new per-plan `debtCommitmentsMinor`/
+  `plannedSavingsMinor`), item-sum spent with matching category order,
+  analysis-scoped auth (plan.read alone is 403), the `analysisRead` UI gate
+  (no request/render), independent plan/workspace failure states, the savings
+  row label, and `OP.FinanceAnalysis*` metric constants.
 - **2026-11-29 (later)** — tasks show **display names**: the assignee pickers
   (drawer + composer) and the project roster label with `TaskMember.name`,
   appending `(@username)` only when display names collide; selections still

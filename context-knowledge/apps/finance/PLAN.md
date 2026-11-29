@@ -373,19 +373,57 @@ workspace default differs; optional overview lazy ensure.
 
 **Goal:** correct accrual/cash/debt analysis.
 
+**Preflight contract/test matrix (written before code, 2026-11-29):**
+
+*Contract*
+- Plan analysis endpoint: `/plans/{id}/analysis?period=` (period omitted =
+  current). Returns accrual: planned income, expense budget, spent, remaining,
+  allocated (lines + planned savings), unallocated, planned/funded/expected
+  savings; category rows (budget, spent, remaining) including unbudgeted
+  spending; pace (elapsed/total days, expected-to-date, variance); previous
+  period comparison. Cash: asset cash, card due (outstanding owed), loan due
+  (current commitment or outstanding), cash after debt. Income: earned income
+  vs confirmed member contributions. Loan schedules: derived amortization from
+  outstanding, rate, and the period's debt-payment commitment.
+- Workspace analysis endpoint: `/workspaces/{id}/analysis` — current-month
+  workspace contributions, earned vs member contributions, cash/debt rollup,
+  workspace savings progress (funded/expected), and one row per active plan with
+  its current-period accrual/savings totals.
+- Scope: `finance:analysis.read` (or broad `finance:read`) + workspace
+  membership; non-member 404.
+- Accrual and cash are separate labelled views; no double count. `spent` is
+  item-attributed; category rows sum to the period spent.
+- Loan schedule is derived (no new table): payment from the period's
+  `debt_payment` line for that account; if absent, outstanding is the due
+  amount. Zero/negative/interest-only payments produce a finite or empty
+  schedule, never a divide-by-zero or infinite loop.
+
+*Tests*
+- Formula fixture with mixed categories: budget 400k, spent 250k, savings
+  100k => allocated 500k, unallocated, remaining 150k; category rows sum.
+- Card/loan fixture: asset balances, card outstanding, loan installment,
+  cash-after-debt; zero/negative unallocated allowed.
+- Income vs member contributions separated (workspace contribution inflow is
+  not earned income).
+- Funded vs spent independence; previous-period comparison.
+- Loan schedule amortization, interest-only/no-payment, payoff boundary.
+- HTTP: route matrix 57/cms-only/admin 404; analysis scope gate; non-member
+  404; period filter.
+- Twin: plan/workspace analysis formulas and cash/debt; UI analysis card.
+
 **Tasks**
 
-- [ ] Plan overview: expense budget remaining, allocated/unallocated, savings
+- [x] Plan overview: expense budget remaining, allocated/unallocated, savings
       commitments, funded/spent/available.
-- [ ] Cash/debt card: asset balances, card due, loan due, cash after debt.
-- [ ] Plan analysis: category budget vs actual, pace, top categories, previous
+- [x] Cash/debt card: asset balances, card due, loan due, cash after debt.
+- [x] Plan analysis: category budget vs actual, pace, top categories, previous
       period.
-- [ ] Workspace analysis: totals/per-plan, earned income vs member contributions,
-      savings progress.
-- [ ] Loan schedule/installments: schedule table or derived schedule; budget
-      commitment; due amounts. Card statement/due computation.
-- [ ] UI: analysis page, charts (SVG), period comparison; label accrual vs cash.
-- [ ] Tests: formula fixtures; card/loan scenarios; zero/negative unallocated;
+- [x] Workspace analysis: totals/per-plan, earned income vs member contributions,
+      workspace savings progress.
+- [x] Loan schedule/installments: derived schedule; budget commitment; due
+      amounts. Card outstanding/due computation.
+- [x] UI: analysis block, SVG bars, period comparison; accrual vs cash labels.
+- [x] Tests: formula fixtures; card/loan scenarios; zero/negative unallocated;
       funded vs spent.
 
 **Acceptance**

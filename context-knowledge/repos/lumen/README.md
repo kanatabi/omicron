@@ -391,6 +391,17 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   create locks source/target plans + workspaces against archive races;
   membership preflights happen before write locks; direct `GetContribution`
   reads require live membership.
+- **2026-11-29 (later, finance M6)** — analysis: plan/period accrual + cash
+  read model (§5.8), category budget-vs-actual incl. unbudgeted rows, pace,
+  previous period, derived loan amortization from debt-payment commitments,
+  earned vs member contributions, and workspace rollup. No new table; two
+  cms-only routes (`FinanceRouteCount=57`), `finance:analysis.read` or broad
+  read + membership. Fix round: presence-aware zero/absent debt lines, one
+  loan-due window shared by cash and schedules, honest interest-only /
+  negative-amortization rows with `truncated`, top-spend category order, and
+  a single aggregate workspace rollup (no per-plan full analysis). Final edge
+  round: present zero vs absent debt line, overpaid-loan zero due/payment,
+  capped commitments, and workspace debt from current periods only.
 - **2026-11-27 (later)** — the tasks application's **M0** landed
   (`efb2928`): `0014_tasks.sql` (projects/members/invites/tasks/
   subtasks/comments/activity — soft delete + completion flags, many
