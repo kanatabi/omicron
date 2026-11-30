@@ -747,6 +747,23 @@ per-stream reviews approved.
 
 ---
 
+## M14 — Mobile dock and table fit
+
+**Status:** merged to `main` (mellon `ef7bea0`, pinned); review fixes applied.
+
+- Dock and FAB are vertically centered; mobile content reserves
+  `7rem + safe-area` and a bottom fade keeps scrolled cards clear of the
+  floating nav.
+- WorkspaceSheet uses an inset `border-2` selection (no clipped ring) and
+  visible horizontal padding.
+- StatCard values no longer truncate; responsive clamp font, 1-column grid on
+  very narrow phones.
+- Budget allocation table scrolls horizontally (`min-w-[560px]`, fixed cols)
+  with a sticky category column/header and nowrap actions.
+- Expenses toolbar search/group/sort share h-9.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad

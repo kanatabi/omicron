@@ -438,6 +438,10 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-30 (M14 fit)** — centered FAB/dock, mobile bottom reserve + fade,
+  visible workspace-sheet selection border, non-truncating stat cards, a
+  horizontally scrollable Budget allocation table with sticky category column,
+  and uniform h-9 Expenses toolbar controls. No backend change.
 - **2026-11-29 (later, M13 nav/table)** — floating mobile dock with workspace
   avatar + WorkspaceSheet/CreateWorkspaceSheet and separate Create FAB;
   fixed-width expense table with clipped cells/5rem actions/760px floor and
