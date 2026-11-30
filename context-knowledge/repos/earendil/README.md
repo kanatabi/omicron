@@ -196,6 +196,11 @@ The door: `gofar.id` + `www` via Traefik, DNS-01 TLS. Full flow:
 
 ## 9. State & history (walked)
 
+- **2026-11-30 — KaTeX math (`b97e0d6`)**: `$...$` inline and `$$...$$`
+  block math render through `@vscode/markdown-it-katex` + KaTeX in the public
+  markdown pipeline; malformed math degrades without throwing; KaTeX CSS is
+  imported and wide display math scrolls inside the article column. No route
+  or API change.
 - **2026-11-25 — the syndication round (`0269c3b`; DESIGN note `03fa58c`):
   the blog's outward contract.** `/rss.xml` (RSS 2.0, the homepage's
   curation order — no sort param, newest 50, origin via `resolveOrigin`,

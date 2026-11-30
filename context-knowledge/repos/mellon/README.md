@@ -438,6 +438,11 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-30 (M18 editor live preview)** — Settings -> Editor mode cookie
+  (`source` default, `live` opt-in); generic `MarkdownEditor` wrapper; live
+  inline decorations + slash menu + top-level block drag + GFM table/image/task
+  widgets; paste/drop image upload via shared `photo-upload.ts`; KaTeX in
+  mellon preview; source editor unchanged. No post schema change.
 - **2026-11-30 (M17 card clarity)** — allocation chevron beside the title,
   amount flush right, one menu; desktop table single-surface/no sticky split;
   Over-allocated copy + no-income hint; SectionHint help on Budget/Analysis/
