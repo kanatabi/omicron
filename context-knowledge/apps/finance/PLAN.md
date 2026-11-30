@@ -795,6 +795,24 @@ per-stream reviews approved.
 
 ---
 
+## M17 — Allocation alignment, help and account actions
+
+**Status:** merged to `main` (mellon `55ac22d`, pinned); review fixes applied.
+
+- Allocation rows place the chevron beside the title, amount flush right, and
+  one actions menu at the far right. Mobile cards use a single header row.
+- Desktop allocations table has no sticky/overflow split surface; one row
+  surface, right-aligned amounts.
+- Budget negatives show “Over-allocated” with absolute value, plus a
+  no-planned-income hint.
+- Reusable `SectionHint` help on Budget stat cards, Analysis cards,
+  Contributions and Accounts/Ledger.
+- Expenses table caption removed; `aria-label="Expenses"` retained.
+- Add account / Record entry move into the Accounts/Ledger tab header, removing
+  the empty action band.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad
