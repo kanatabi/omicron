@@ -438,6 +438,10 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-12-01 (M19 editor polish)** — live code-block and Mermaid widgets
+  with raw-source reveal/Edit; image widget eager loading fix; live sync uses
+  integer anchors; Settings -> Editor adds `mellon_editor_center` (default on)
+  to center the writing column when the preview pane is hidden.
 - **2026-11-30 (M18 editor live preview)** — Settings -> Editor mode cookie
   (`source` default, `live` opt-in); generic `MarkdownEditor` wrapper; live
   inline decorations + slash menu + top-level block drag + GFM table/image/task
