@@ -438,6 +438,11 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-30 (M17 card clarity)** — allocation chevron beside the title,
+  amount flush right, one menu; desktop table single-surface/no sticky split;
+  Over-allocated copy + no-income hint; SectionHint help on Budget/Analysis/
+  Contributions/Accounts cards; hidden Expenses caption; Add account/Record
+  entry in the tab header.
 - **2026-11-30 (M16 allocation actions)** — allocation amounts auto-save on
   MoneyInput commit; per-row Save/Remove/Add text buttons are replaced by one
   ellipsis menu per category/sub-item, with the inline add form opened from the
