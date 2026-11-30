@@ -391,6 +391,10 @@ and the **epoch TRIO** gate pins the config/render agreement. Detail:
   create locks source/target plans + workspaces against archive races;
   membership preflights happen before write locks; direct `GetContribution`
   reads require live membership.
+- **2026-11-30 (budget spend)** — `GetBudget` fills `SpentMinor` from live
+  expense items in the period (same predicate as analysis: item sums,
+  `deleted_at IS NULL`); the Budget stat card no longer shows a hardcoded 0.
+  Integration assertion added. No schema/wire change.
 - **2026-11-29 (later, M12 contract)** — `validateExpenseSubItemTx` now
   allows an empty/whitespace sub-item unconditionally, so free-text expense
   items remain legal even when the category has period allocations; supplied

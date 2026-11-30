@@ -813,6 +813,17 @@ per-stream reviews approved.
 
 ---
 
+## Budget spend read-model fix
+
+**Status:** merged (lumen `b252ebf`, mellon `b05fdf3`).
+
+`GetBudget` now fills `SpentMinor` from live expense items in the period,
+matching the Analysis spend definition; the Budget stat card reads the field
+directly. The twin computes the same item sum for the period. No schema or
+wire-shape change.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad
