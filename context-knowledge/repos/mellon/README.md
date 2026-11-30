@@ -438,6 +438,10 @@ layering; HUMAN-GATE #10 is the go-live checklist.
   M7 and a no-read/no-manage account gets a quiet panel. Permission fallback
   uses `replaceState`; same-plan selection preserves the selected period.
   Page views reuse the existing M1–M6 components.
+- **2026-11-30 (M15 allocations)** — Budget allocations render as cards below
+  768px with chevron-only sub-item toggles and always-visible actions; desktop
+  keeps the sticky table. Shared snippets, animated panels, no mobile
+  horizontal scroll. No backend change.
 - **2026-11-30 (M14 fit)** — centered FAB/dock, mobile bottom reserve + fade,
   visible workspace-sheet selection border, non-truncating stat cards, a
   horizontally scrollable Budget allocation table with sticky category column,

@@ -764,6 +764,23 @@ per-stream reviews approved.
 
 ---
 
+## M15 — Allocation cards on mobile
+
+**Status:** merged to `main` (mellon `df2699a`, pinned); review approved.
+
+- Budget allocation layout switches at 768px: mobile cards (category,
+  amount, wrapping Save/Remove/Add sub-item actions, animated sub-item panel)
+  and the desktop table (sticky category column, fixed columns, no clipped
+  actions).
+- Sub-item toggle is chevron-only; its accessible name carries the count and
+  expanded state.
+- Mobile cards eliminate the sticky/action-column overlap and horizontal
+  scroll on phones.
+- Shared snippets keep money fields, actions and the sub-item panel identical
+  across both layouts. No backend change.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad
