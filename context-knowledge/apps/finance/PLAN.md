@@ -781,6 +781,20 @@ per-stream reviews approved.
 
 ---
 
+## M16 — Allocation action streamlining
+
+**Status:** merged to `main` (mellon `2e8c300`, pinned); review approved after queue fix.
+
+- MoneyInput commits auto-save line/sub-item amounts (no per-row Save buttons);
+  versions/CAS and 409 reload behavior stay.
+- Each category has one ellipsis menu: Add sub-item, Remove allocation. Each
+  sub-item has one ellipsis menu: Remove sub-item. The add form opens from the
+  menu, so no persistent Add/Remove/Save row of text buttons.
+- Saving shows a per-row spinner; negative amounts clamp to zero.
+- Applies to both mobile allocation cards and the desktop table.
+
+---
+
 ## Cross-cutting work
 
 - **Authz:** one helper for scope implication; role checks in SQL; no broad
