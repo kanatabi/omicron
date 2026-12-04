@@ -139,7 +139,8 @@ rounds A→C spec lived in the owner's local plan file.
 ## 1d. Portal redesign (2026-12-04) — the visual contract
 
 The shell/fidelity/QA rounds merged to `main` as **`d483dcd`** (branch
-`feat/portal-fidelity` at `90632b4`). The redesign is visual-first; the
+`feat/portal-fidelity` at `90632b4`); `main` is now **`c36f82b`** after the
+CI lockfile fix (npm 10 lock regeneration + the sanitized-fragment guard). The redesign is visual-first; the
 repo's [`DESIGN-PORTAL.md`](https://github.com/kanatabi/mellon/blob/main/DESIGN-PORTAL.md)
 is the binding **visual** contract (tokens, Rail E, Vault surface, global
 dock + More sheet, responsive rules and the visual QA gate). `DESIGN.md`

@@ -9,6 +9,14 @@ The standing doctrine lives in the repo's
 [DESIGN.md §2](https://github.com/kanatabi/mellon/blob/main/DESIGN.md) and its
 [AGENTS.md](https://github.com/kanatabi/mellon/blob/main/AGENTS.md). This
 
+- **2026-12-04 — generate the lockfile with the CI's npm, not your local
+  npm.** The local toolchain was Node 26/npm 11; CI pins Node 22/npm 10.
+  `npm ci` passed locally but failed on GitHub with missing @sveltejs/kit
+  2.70.4 peer packages. Regenerating `package-lock.json` with `npm@10`
+  restored the nested optional peers; the CI install then exposed a real
+  null guard in the DOMPurify fragment path. Reproduce the runner's npm
+  before trusting a lockfile.
+
 - **2026-12-04 — visual QA must drive the state, not just load the page.**
   The round-2 review passed on static screenshots while the real defects
   were interaction states: a row click jumping to the editor instead of the
