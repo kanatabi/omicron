@@ -1,6 +1,6 @@
 ---
 tags: [mellon, portal]
-updated: 2026-11-27
+updated: 2026-12-04
 ---
 
 # mellon — the private admin portal
@@ -135,6 +135,42 @@ own $state write (that loop depth-exploded every hydration once).
 omicron runbook **ch. 15** (`runbook/15-portal-widgets.md`); the
 contract is mellon `DESIGN.md` §11.4 ("The widget home"). The full
 rounds A→C spec lived in the owner's local plan file.
+
+## 1d. Portal redesign (2026-12-04) — the visual contract
+
+The shell/fidelity/QA rounds merged to `main` as **`d483dcd`** (branch
+`feat/portal-fidelity` at `90632b4`). The redesign is visual-first; the
+repo's [`DESIGN-PORTAL.md`](https://github.com/kanatabi/mellon/blob/main/DESIGN-PORTAL.md)
+is the binding **visual** contract (tokens, Rail E, Vault surface, global
+dock + More sheet, responsive rules and the visual QA gate). `DESIGN.md`
+still owns doctrine, routes, wire and §11 anatomy; where the two disagree
+about the redesign, DESIGN-PORTAL wins.
+
+- **Shell:** Rail E (56/240), flat content canvas, a topbar whose left zone
+  carries the page context (`Content / Photos`, `Tasks / Family`,
+  `Finance / Family`, `Vault`, `Dashboard`) with lead-segment ink; the
+  global mobile dock + More sheet replace the old mobile nav.
+- **Routes:** the read-only post view is `/posts/[slug]/view`; the editor
+  stays `/posts/[slug]`. Vault is one surface (`/configs`,
+  `/configs/vault`, `/configs/compare`) with one-row tabs + page controls.
+- **Compose:** the title is inline in the head; the subtitle/dek lives in
+  the settings rail; the cover preview keeps the image's aspect ratio.
+- **Settings:** the nav + content group centers past the 1336px measure;
+  the theme grid sizes from its pane (not a fixed 3-up).
+- **Dashboard:** stored overlaps are repaired before compaction
+  (`resolveOverlaps`), so a stale/hand-edited layout cannot paint two
+  cards on one cell.
+- **Docs:** DESIGN-PORTAL §1.4/§4.3/§4.4/§5.3/§5.4/§6.4/§14.3 were amended
+  with the redesign; `docs/portal-fidelity-matrix.md` maps the frames.
+- **Gates:** `check` 0/0 · `test:unit` 1581 passed / 6 skipped · lint and
+  adapter-node build clean at `90632b4`.
+- **Wire limits recorded:** finance exposes only the caller's incoming
+  invite inbox (sent invites are session-local in the UI; a persistent
+  list needs a lumen endpoint); Tags' `Last used` renders `updatedAt` (no
+  post-use stamp); a published post's share door needs `PUBLIC_SITE_URL`.
+
+The §3 diagram below predates the redesign; read its shell/node names
+through DESIGN-PORTAL §1/§4 and the DESIGN.md §6 route table.
 
 ## 2. Stack, and why it mirrors earendil
 

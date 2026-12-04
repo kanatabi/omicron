@@ -1,6 +1,6 @@
 ---
 tags: [mellon, lessons]
-updated: 2026-11-27
+updated: 2026-12-04
 ---
 
 # mellon — lesson ledger
@@ -8,6 +8,23 @@ updated: 2026-11-27
 The standing doctrine lives in the repo's
 [DESIGN.md §2](https://github.com/kanatabi/mellon/blob/main/DESIGN.md) and its
 [AGENTS.md](https://github.com/kanatabi/mellon/blob/main/AGENTS.md). This
+
+- **2026-12-04 — visual QA must drive the state, not just load the page.**
+  The round-2 review passed on static screenshots while the real defects
+  were interaction states: a row click jumping to the editor instead of the
+  peek, the mobile toolbar inserting at line 1, a phone sheet under the
+  dock, a search field losing focus on every debounced URL commit. The
+  round-3 gate added per-state Chromium checks (peek open, caret
+  mid-document, zoom 150/200%, picker open, 390/768/1024/1440) and found
+  all of them. A static contact sheet is necessary, not sufficient.
+
+- **2026-12-04 — stored geometry needs a repair pass, not just gravity.**
+  `compact()` pulls cards up while no collision exists; an input that
+  already contains an overlap stays overlapped. A persisted layout can
+  predate a span change or be hand-edited, so the dashboard now runs
+  `resolveOverlaps()` before gravity and funnels every mutation through
+  `compact()`. Test the reported bad input, not only the happy path.
+
 
 - **2026-11-27 (v2) — uniform geometry is its own failure.** The first
   Linear pass applied ONE radius (6px) to every interactive element; it read
